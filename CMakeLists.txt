@@ -9,11 +9,16 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-
 find_package(OpenCASCADE REQUIRED)
 
 add_subdirectory(
     src/geometry
     ${CMAKE_BINARY_DIR}/geometry
 )
+
+include(CTest)
+
+if(BUILD_TESTING)
+    find_package(GTest CONFIG REQUIRED)
+    add_subdirectory(tests)
+endif()

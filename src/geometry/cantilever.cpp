@@ -1,3 +1,8 @@
+#include <cmath>
+#include <cstddef>
+#include <stdexcept>
+#include <vector>
+
 #include <BRepBuilderAPI_MakeEdge.hxx>
 #include <BRepBuilderAPI_MakeFace.hxx>
 #include <BRepBuilderAPI_MakeSolid.hxx>
@@ -12,17 +17,19 @@
 #include <TopoDS_Shell.hxx>
 #include <TopoDS_Solid.hxx>
 #include <TopoDS_Wire.hxx>
-#include <cstddef>
 #include <gp_Pnt.hxx>
-#include <stdexcept>
-#include <vector>
 
 #include "cantilever.hpp"
 
 namespace {
     void validate_parameters(const fea::cantilever::CantileverParameters &p) {
-        if (p.length <= 0 || p.width <= 0 || p.height <= 0)
-            throw std::invalid_argument("Cantilever dimensions must be positive");
+        if (!std::isfinite(p.length) || !std::isfinite(p.width) || !std::isfinite(p.height)) {
+            throw std::invalid_argument("Dimensions must be finite");
+        }
+
+        if (p.length <= 0.0 || p.width <= 0.0 || p.height <= 0.0) {
+            throw std::invalid_argument("Dimensions must be positive");
+        }
     }
 
     TopoDS_Face make_face(const gp_Pnt &p0, const gp_Pnt &p1, const gp_Pnt &p2, const gp_Pnt &p3) {

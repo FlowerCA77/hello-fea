@@ -1,10 +1,10 @@
+#include <filesystem>
+#include <stdexcept>
+
 #include <IFSelect_ReturnStatus.hxx>
 #include <STEPControl_StepModelType.hxx>
 #include <STEPControl_Writer.hxx>
 #include <TopoDS_Shape.hxx>
-#include <filesystem>
-
-#include <stdexcept>
 
 #include "step.hpp"
 
